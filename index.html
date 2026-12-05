@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Kerajaan Nanas - Kuis PAS Kelas 2</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #56CCF2 0%, #8CE3FF 45%, #D9F99D 75%, #84CC16 100%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Animasi Awan Mengambang */
+    @keyframes floatCloudSlow {
+      0% { transform: translateX(-15vw); }
+      100% { transform: translateX(115vw); }
+    }
+
+    @keyframes floatCloudFast {
+      0% { transform: translateX(-20vw); }
+      100% { transform: translateX(115vw); }
+    }
+
+    .cloud-slow {
+      animation: floatCloudSlow 48s linear infinite;
+    }
+
+    .cloud-fast {
+      animation: floatCloudFast 34s linear infinite;
+    }
+
+    /* Animasi Nanas & Mahkota */
+    @keyframes bounceGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.7)); }
+      50% { filter: drop-shadow(0 0 20px rgba(250, 204, 21, 1)); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+
+    .animate-bounce-gentle {
+      animation: bounceGentle 3s ease-in-out infinite;
+    }
+
+    .animate-glow {
+      animation: pulseGlow 2.5s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .animate-shake {
+      animation: shakeWrong 0.45s ease-in-out;
+    }
+
+    /* Efek 3D Tombol Anak-anak */
+    .btn-3d {
+      transition: all 0.12s ease;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #FDE047 0%, #F59E0B 100%);
+      border: 3px solid #B45309;
+      box-shadow: 0 6px 0 #92400E;
+    }
+    .btn-amber:active:not(:disabled) {
+      box-shadow: 0 2px 0 #92400E;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+      border: 3px solid #15803D;
+      box-shadow: 0 6px 0 #14532D;
+    }
+    .btn-green:active:not(:disabled) {
+      box-shadow: 0 2px 0 #14532D;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      border: 3px solid #0369A1;
+      box-shadow: 0 6px 0 #0C4A6E;
+    }
+    .btn-blue:active:not(:disabled) {
+      box-shadow: 0 2px 0 #0C4A6E;
+    }
+
+    .option-card {
+      transition: all 0.15s ease;
+      border: 3px solid #FBBF24;
+      box-shadow: 0 5px 0 #D97706;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background-color: #FEF9C3;
+    }
+    .option-card:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #D97706;
+    }
+
+    /* Pola Sisik Nanas Halus untuk Kartu */
+    .pineapple-card {
+      background-color: #FFFBEB;
+      background-image: radial-gradient(#FDE68A 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF3C7;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F59E0B;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between text-slate-800 select-none">
+
+  <!-- LATAR BELAKANG KERAJAAN NANAS (DEKORASI SVG & AWAN) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <!-- Matahari Ceria -->
+    <div class="absolute top-6 right-8 sm:right-16 w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-yellow-300 border-4 border-amber-400 animate-glow flex items-center justify-center">
+      <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-yellow-200 opacity-80"></div>
+    </div>
+
+    <!-- Awan Bergerak -->
+    <div class="cloud-slow absolute top-10 left-0 opacity-90">
+      <svg width="140" height="60" viewBox="0 0 140 60" fill="none">
+        <path d="M35 50H110C123.807 50 135 38.8071 135 25C135 12.1645 125.326 1.59066 112.871 0.165039C107.763 -11.613 96.0265 -20 82.5 -20C65.9154 -20 52.1667 -7.7524 49.8453 8.18799C46.8482 6.80121 43.513 6 40 6C26.1929 6 15 17.1929 15 31C15 41.4934 21.4671 50.4744 30.6544 54.1704" fill="white"/>
+        <ellipse cx="45" cy="36" rx="30" ry="20" fill="white"/>
+        <ellipse cx="80" cy="30" rx="35" ry="25" fill="white"/>
+        <ellipse cx="110" cy="38" rx="25" ry="17" fill="white"/>
+      </svg>
+    </div>
+
+    <div class="cloud-fast absolute top-28 left-0 opacity-80" style="animation-delay: -15s;">
+      <svg width="110" height="48" viewBox="0 0 140 60" fill="none">
+        <ellipse cx="45" cy="36" rx="30" ry="20" fill="white"/>
+        <ellipse cx="80" cy="30" rx="35" ry="25" fill="white"/>
+        <ellipse cx="110" cy="38" rx="25" ry="17" fill="white"/>
+      </svg>
+    </div>
+
+    <!-- Bukit Hijau & Istana Nanas Raksasa di Latar Bawah -->
+    <svg class="absolute bottom-0 left-0 w-full h-56 sm:h-72 md:h-80" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <!-- Bukit Belakang -->
+      <path fill="#65A30D" d="M0,192L80,186.7C160,181,320,171,480,181.3C640,192,800,224,960,218.7C1120,213,1280,171,1360,149.3L1440,128L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+      <!-- Bukit Depan -->
+      <path fill="#4D7C0F" d="M0,240L120,229.3C240,219,480,197,720,208C960,219,1200,261,1320,282.7L1440,304L1440,320L1320,320C1200,320,960,320,720,320C480,320,240,320,120,320L0,320Z"></path>
+    </svg>
+
+    <!-- Siluet Istana Nanas di Kiri Bawah (Desktop) -->
+    <div class="hidden lg:block absolute bottom-10 left-8 opacity-95">
+      <svg width="160" height="210" viewBox="0 0 160 210" fill="none">
+        <!-- Daun Mahkota Istana -->
+        <path d="M80 10 L65 55 L95 55 Z" fill="#15803D"/>
+        <path d="M55 22 L55 60 L80 55 Z" fill="#16A34A"/>
+        <path d="M105 22 L80 55 L105 60 Z" fill="#16A34A"/>
+        <path d="M40 38 L52 65 L72 58 Z" fill="#22C55E"/>
+        <path d="M120 38 L88 58 L108 65 Z" fill="#22C55E"/>
+        <!-- Menara Utama Nanas -->
+        <rect x="42" y="55" width="76" height="125" rx="35" fill="#F59E0B" stroke="#B45309" stroke-width="4"/>
+        <!-- Pola Berlian Nanas -->
+        <path d="M55 75 L80 100 L105 75 M50 105 L80 135 L110 105 M55 135 L80 165 L105 135" stroke="#D97706" stroke-width="3" fill="none"/>
+        <!-- Pintu Gerbang Istana -->
+        <path d="M64 180 V142 C64 132 96 132 96 142 V180 Z" fill="#78350F" stroke="#FDE047" stroke-width="3"/>
+        <!-- Bendera -->
+        <line x1="80" y1="0" x2="80" y2="20" stroke="#78350F" stroke-width="3"/>
+        <polygon points="80,2 105,8 80,14" fill="#EF4444"/>
+      </svg>
+    </div>
+
+    <!-- Pohon Nanas Kecil di Kanan Bawah -->
+    <div class="hidden lg:block absolute bottom-12 right-10 opacity-95">
+      <svg width="120" height="150" viewBox="0 0 120 150" fill="none">
+        <path d="M60 15 L48 50 L72 50 Z" fill="#16A34A"/>
+        <path d="M40 28 L45 55 L62 50 Z" fill="#22C55E"/>
+        <path d="M80 28 L58 50 L75 55 Z" fill="#22C55E"/>
+        <ellipse cx="60" cy="95" rx="34" ry="45" fill="#FBBF24" stroke="#B45309" stroke-width="4"/>
+        <path d="M38 75 L82 115 M82 75 L38 115 M32 95 L88 95" stroke="#D97706" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- WADAH CONFETTI -->
+  <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- HEADER / BAR ATAS -->
+  <header class="relative z-20 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-3 sm:pt-4">
+    <div class="bg-amber-900/90 backdrop-blur-md border-4 border-yellow-400 rounded-3xl px-4 py-2.5 sm:px-6 sm:py-3 shadow-xl flex flex-wrap items-center justify-between gap-2 text-white">
+      <!-- Logo Kerajaan Nanas -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="confirmGoHome()">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-b from-yellow-300 to-amber-500 border-2 border-yellow-100 flex items-center justify-center shadow-md animate-bounce-gentle">
+          <span class="text-2xl sm:text-3xl">🍍</span>
+        </div>
+        <div>
+          <h1 class="font-display text-lg sm:text-xl md:text-2xl font-bold text-yellow-300 leading-tight tracking-wide drop-shadow">
+            Kerajaan Nanas
+          </h1>
+          <p class="text-[11px] sm:text-xs text-amber-100 font-bold">Kuis PAS 1 • Kelas 2 SD</p>
+        </div>
+      </div>
+
+      <!-- Status Pemain & Kontrol Suara -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="header-player-badge" class="hidden sm:flex items-center gap-1.5 bg-amber-800/90 border-2 border-amber-500 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold text-yellow-200">
+          <span>👑</span>
+          <span id="header-player-name">Kesatria Nanas</span>
+        </div>
+
+        <div id="header-coin-badge" class="hidden items-center gap-1.5 bg-yellow-500/20 border-2 border-yellow-400 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold text-yellow-300">
+          <span>🪙</span>
+          <span id="header-coins">0</span>
+        </div>
+
+        <!-- Tombol Suara -->
+        <button id="btn-sound" onclick="toggleSound()" title="Suara Efek"
+          class="w-10 h-10 rounded-2xl bg-amber-700 hover:bg-amber-600 border-2 border-yellow-300 flex items-center justify-center text-lg shadow transition">
+          🔊
+        </button>
+
+        <!-- Tombol Beranda / Peta -->
+        <button id="btn-home" onclick="confirmGoHome()" title="Kembali ke Peta"
+          class="hidden px-3 h-10 rounded-2xl bg-rose-600 hover:bg-rose-500 border-2 border-rose-200 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1 shadow transition">
+          <span>🗺️</span>
+          <span class="hidden sm:inline">Peta</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col justify-center">
+
+    <!-- ========================================== -->
+    <!-- LAYAR 1: HALAMAN PEMBUKA & PILIH WILAYAH   -->
+    <!-- ========================================== -->
+    <section id="screen-home" class="animate-pop space-y-5">
+      <!-- Kartu Sambutan Raja Nanas -->
+      <div class="pineapple-card border-4 border-amber-500 rounded-3xl p-5 sm:p-7 shadow-2xl relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-center gap-5">
+          <!-- Maskot Raja Nanas SVG -->
+          <div class="flex-shrink-0 animate-bounce-gentle">
+            <svg class="w-28 h-32 sm:w-36 sm:h-40 drop-shadow-lg" viewBox="0 0 140 160" fill="none">
+              <!-- Mahkota Emas Raja -->
+              <path d="M48 34 L54 14 L70 26 L86 14 L92 34 Z" fill="#FACC15" stroke="#B45309" stroke-width="3"/>
+              <circle cx="54" cy="13" r="3" fill="#EF4444"/>
+              <circle cx="70" cy="24" r="3.5" fill="#3B82F6"/>
+              <circle cx="86" cy="13" r="3" fill="#10B981"/>
+              <!-- Daun Nanas -->
+              <path d="M70 30 L58 55 L82 55 Z" fill="#15803D"/>
+              <path d="M46 38 L52 60 L68 54 Z" fill="#16A34A"/>
+              <path d="M94 38 L72 54 L88 60 Z" fill="#16A34A"/>
+              <!-- Badan Nanas -->
+              <ellipse cx="70" cy="100" rx="42" ry="48" fill="#FBBF24" stroke="#B45309" stroke-width="4"/>
+              <!-- Garis Sisik -->
+              <path d="M42 82 L98 122 M98 82 L42 122 M34 102 L106 102" stroke="#F59E0B" stroke-width="2.5" opacity="0.6"/>
+              <!-- Mata Lucu -->
+              <circle cx="56" cy="92" r="6" fill="#1E293B"/>
+              <circle cx="58" cy="90" r="2" fill="white"/>
+              <circle cx="84" cy="92" r="6" fill="#1E293B"/>
+              <circle cx="86" cy="90" r="2" fill="white"/>
+              <!-- Pipi Merona -->
+              <ellipse cx="47" cy="102" rx="6" ry="3.5" fill="#FB7185" opacity="0.75"/>
+              <ellipse cx="93" cy="102" rx="6" ry="3.5" fill="#FB7185" opacity="0.75"/>
+              <!-- Senyum Ceria -->
+              <path d="M58 106 Q70 120 82 106" stroke="#78350F" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <!-- Jubah Merah Kerajaan -->
+              <path d="M32 124 Q70 142 108 124 L114 148 Q70 158 26 148 Z" fill="#DC2626" stroke="#991B1B" stroke-width="3"/>
+            </svg>
+          </div>
+
+          <!-- Teks Sambutan & Input Nama -->
+          <div class="flex-1 text-center md:text-left space-y-3">
+            <div class="inline-block bg-amber-200 border-2 border-amber-500 text-amber-900 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full">
+              ✨ Kisi-Kisi PAS 1 • Pendidikan Pancasila & PAI Kelas 2 ✨
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-amber-900 leading-tight">
+              Selamat Datang di Kerajaan Nanas!
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 font-bold leading-relaxed">
+              Halo Kesatria Cilik! Ayo bantu <span class="text-amber-700 font-extrabold">Raja Nanas</span> mengumpulkan 60 Mahkota Ilmu dengan menjawab kuis tentang <span class="text-green-700">Pancasila, Lagu Garuda Pancasila, Tokoh Perumus, & PAI</span>!
+            </p>
+
+            <!-- Input Nama Kesatria -->
+            <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-lg mx-auto md:mx-0">
+              <div class="relative flex-1">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xl">🛡️</span>
+                <input id="input-player-name" type="text" maxlength="22" placeholder="Ketik namamu di sini..."
+                  class="w-full pl-11 pr-4 py-3 rounded-2xl border-3 border-amber-500 bg-white font-extrabold text-slate-800 text-base focus:outline-none focus:ring-4 focus:ring-yellow-300 shadow-inner" />
+              </div>
+              <button onclick="startFullAdventure()"
+                class="btn-3d btn-green text-white font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                <span>🚀 Main 60 Soal!</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PILIHAN 6 WILAYAH KERAJAAN NANAS (MASING-MASING 10 SOAL) -->
+      <div class="bg-white/90 backdrop-blur-md border-4 border-amber-400 rounded-3xl p-4 sm:p-6 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-900 flex items-center gap-2">
+              <span>🗺️</span> Peta Petualangan (60 Soal)
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600 font-bold">
+              Pilih salah satu wilayah (10 soal per wilayah) atau mainkan semua 60 soal sekaligus!
+            </p>
+          </div>
+          <div id="total-progress-pill" class="bg-amber-100 border-2 border-amber-400 px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-extrabold text-amber-900 self-start sm:self-auto">
+            ⭐ Selesai: 0 / 60 Soal
+          </div>
+        </div>
+
+        <div id="stages-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- LAYAR 2: ARENA KUIS KERAJAAN NANAS         -->
+    <!-- ========================================== -->
+    <section id="screen-quiz" class="hidden animate-pop space-y-4">
+      <!-- Bar Kemajuan Wilayah -->
+      <div class="bg-white/95 border-4 border-amber-400 rounded-3xl p-3.5 sm:p-4 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2">
+            <span id="quiz-stage-icon" class="text-2xl">🏰</span>
+            <div>
+              <span id="quiz-stage-title" class="font-display font-bold text-base sm:text-lg text-amber-900 block leading-tight">
+                Wilayah 1: Gerbang Pancasila
+              </span>
+              <span id="quiz-topic-badge" class="inline-block text-[11px] font-extrabold bg-amber-200 text-amber-900 px-2.5 py-0.5 rounded-full">
+                Lambang & Bunyi Pancasila
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="bg-green-100 border-2 border-green-500 px-3 py-1 rounded-2xl text-xs sm:text-sm font-extrabold text-green-800">
+              ✅ Benar: <span id="quiz-correct-count">0</span>
+            </div>
+            <div class="bg-amber-100 border-2 border-amber-500 px-3 py-1 rounded-2xl text-xs sm:text-sm font-extrabold text-amber-900">
+              Soal <span id="quiz-number">1</span> / <span id="quiz-total">10</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar Nanas -->
+        <div class="w-full h-4 bg-amber-100 rounded-full border-2 border-amber-400 overflow-hidden p-0.5">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-yellow-400 via-amber-500 to-green-500 rounded-full transition-all duration-300" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- Kartu Pertanyaan -->
+      <div id="question-box" class="pineapple-card border-4 border-amber-500 rounded-3xl p-5 sm:p-7 shadow-2xl">
+        <div class="flex items-start gap-3 sm:gap-4 mb-5">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-amber-500 border-3 border-amber-700 text-white font-display font-bold text-xl sm:text-2xl flex items-center justify-center flex-shrink-0 shadow">
+            <span id="question-num-circle">1</span>
+          </div>
+          <div class="flex-1">
+            <p id="question-text" class="text-lg sm:text-xl md:text-2xl font-extrabold text-slate-800 leading-snug">
+              Memuat pertanyaan...
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilihan Jawaban (A, B, C) -->
+        <div id="options-container" class="space-y-3">
+          <!-- Tombol A, B, C dibuat via JS -->
+        </div>
+
+        <!-- Kotak Feedback & Pembahasan Ramah Anak -->
+        <div id="feedback-box" class="hidden mt-5 rounded-2xl p-4 sm:p-5 border-3 animate-pop">
+          <div class="flex items-start gap-3">
+            <div id="feedback-emoji" class="text-3xl sm:text-4xl flex-shrink-0">🎉</div>
+            <div class="flex-1">
+              <h4 id="feedback-title" class="font-display text-lg sm:text-xl font-bold mb-1">
+                Hebat Sekali!
+              </h4>
+              <p id="feedback-explanation" class="text-sm sm:text-base font-bold leading-relaxed">
+                Penjelasan jawaban muncul di sini.
+              </p>
+            </div>
+          </div>
+          <div class="mt-4 flex justify-end">
+            <button id="btn-next-question" onclick="nextQuestion()"
+              class="btn-3d btn-amber text-amber-950 font-display font-bold text-base sm:text-lg px-6 py-2.5 rounded-2xl flex items-center gap-2 cursor-pointer">
+              <span id="btn-next-text">Soal Berikutnya</span>
+              <span>➡️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- LAYAR 3: SERTIFIKAT & RAPOR KERAJAAN NANAS -->
+    <!-- ========================================== -->
+    <section id="screen-result" class="hidden animate-pop space-y-5">
+      <div class="pineapple-card border-4 border-yellow-500 rounded-3xl p-5 sm:p-8 shadow-2xl text-center relative overflow-hidden">
+        <!-- Pita Penghargaan -->
+        <div class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 border-2 border-amber-700 text-amber-950 font-display font-bold text-sm sm:text-base px-5 py-1.5 rounded-full shadow mb-3">
+          <span>🏆</span> SERTIFIKAT KESATRIA KERAJAAN NANAS <span>🏆</span>
+        </div>
+
+        <h2 id="result-title" class="font-display text-2xl sm:text-4xl font-bold text-amber-900 mb-1">
+          Luar Biasa, Kesatria!
+        </h2>
+        <p id="result-subtitle" class="text-sm sm:text-base font-bold text-slate-600 mb-4">
+          Kamu telah menyelesaikan petualangan kuis dengan penuh semangat!
+        </p>
+
+        <!-- Nama Pemain di Sertifikat -->
+        <div class="bg-white/90 border-3 border-dashed border-amber-500 rounded-2xl py-3 px-5 max-w-md mx-auto mb-5">
+          <p class="text-xs font-extrabold text-amber-700 uppercase tracking-wider">Diberikan Kepada:</p>
+          <p id="cert-player-name" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-0.5">
+            Kesatria Nanas
+          </p>
+          <p id="cert-stage-name" class="text-xs sm:text-sm font-bold text-green-700 mt-1">
+            Wilayah: Semua Kerajaan Nanas (60 Soal)
+          </p>
+        </div>
+
+        <!-- Bintang Penilaian -->
+        <div id="result-stars" class="flex justify-center gap-3 text-4xl sm:text-5xl mb-5">
+          <span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+
+        <!-- Kartu Statistik Nilai -->
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-xl mx-auto mb-6">
+          <div class="bg-yellow-100 border-3 border-yellow-500 rounded-2xl p-3">
+            <p class="text-xs font-extrabold text-yellow-800">NILAI AKHIR</p>
+            <p id="result-score" class="font-display text-2xl sm:text-4xl font-bold text-amber-700">100</p>
+          </div>
+          <div class="bg-green-100 border-3 border-green-500 rounded-2xl p-3">
+            <p class="text-xs font-extrabold text-green-800">BENAR</p>
+            <p id="result-correct" class="font-display text-2xl sm:text-4xl font-bold text-green-700">10</p>
+          </div>
+          <div class="bg-rose-100 border-3 border-rose-400 rounded-2xl p-3">
+            <p class="text-xs font-extrabold text-rose-800">SALAH</p>
+            <p id="result-wrong" class="font-display text-2xl sm:text-4xl font-bold text-rose-600">0</p>
+          </div>
+        </div>
+
+        <!-- Tombol Aksi Akhir -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="retryCurrentMode()"
+            class="btn-3d btn-amber text-amber-950 font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>🔄 Ulangi Kuis Ini</span>
+          </button>
+
+          <button id="btn-next-stage" onclick="playNextStage()"
+            class="btn-3d btn-green text-white font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>🏰 Wilayah Berikutnya</span>
+          </button>
+
+          <button onclick="toggleReviewAnswers()"
+            class="btn-3d btn-blue text-white font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>📖 Lihat Pembahasan</span>
+          </button>
+
+          <button onclick="goHome()"
+            class="btn-3d bg-slate-700 border-3 border-slate-900 text-white font-display font-bold text-base sm:text-lg px-5 py-3 rounded-2xl flex items-center gap-2 cursor-pointer">
+            <span>🗺️ Ke Peta Utama</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bagian Review Jawaban -->
+      <div id="review-section" class="hidden bg-white/95 border-4 border-amber-400 rounded-3xl p-4 sm:p-6 shadow-xl">
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-amber-900 mb-3 flex items-center gap-2">
+          <span>📝</span> Catatan Belajar & Pembahasan Jawaban
+        </h3>
+        <div id="review-list" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+          <!-- Daftar review soal -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL KONFIRMASI KEMBALI KE PETA (PENGGANTI ALERT/CONFIRM) -->
+  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-amber-50 border-4 border-amber-500 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl animate-pop">
+      <div class="text-5xl mb-2">🍍</div>
+      <h3 class="font-display text-2xl font-bold text-amber-900 mb-2">Kembali ke Peta?</h3>
+      <p class="text-sm font-bold text-slate-600 mb-5">
+        Kemajuan soal di wilayah yang sedang dimainkan akan diulang dari awal. Kamu yakin ingin kembali ke Peta Kerajaan Nanas?
+      </p>
+      <div class="flex gap-3 justify-center">
+        <button onclick="closeConfirmModal()"
+          class="btn-3d bg-slate-200 border-3 border-slate-400 text-slate-800 font-display font-bold px-5 py-2.5 rounded-2xl cursor-pointer">
+          Lanjut Main
+        </button>
+        <button onclick="goHome()"
+          class="btn-3d bg-rose-500 border-3 border-rose-700 text-white font-display font-bold px-5 py-2.5 rounded-2xl cursor-pointer">
+          Ya, Ke Peta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 text-center py-3 px-4 text-xs sm:text-sm font-extrabold text-amber-950/80">
+    🍍 Kerajaan Nanas Belajar • Persiapan PAS 1 Pendidikan Pancasila & PAI Kelas 2 SD 🇮🇩
+  </footer>
+
+  <!-- SCRIPT LOGIKA GAME & BANK 60 SOAL -->
+  <script>
+    // =========================================================================
+    // 1. SISTEM EFEK SUARA CERIA (WEB AUDIO API - TANPA FILE EKSTERNAL)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioCtx = new AudioContext();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type, duration, delay = 0, volume = 0.2) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {
+        // Abaikan jika browser memblokir audio sebelum interaksi
+      }
+    }
+
+    function playSoundCorrect() {
+      // Nada koin emas naik ceria
+      playTone(587.33, 'sine', 0.14, 0, 0.22);     // D5
+      playTone(880.00, 'sine', 0.28, 0.11, 0.25);  // A5
+    }
+
+    function playSoundWrong() {
+      // Nada lembut ramah anak
+      playTone(300, 'triangle', 0.18, 0, 0.18);
+      playTone(240, 'triangle', 0.25, 0.14, 0.18);
+    }
+
+    function playSoundWin() {
+      // Fanfare kemenangan kerajaan
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((n, idx) => {
+        playTone(n, 'triangle', 0.25, idx * 0.12, 0.25);
+      });
+    }
+
+    function playSoundClick() {
+      playTone(440, 'sine', 0.07, 0, 0.12);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-sound');
+      btn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSoundClick();
+    }
+
+    // =========================================================================
+    // 2. DATA 6 WILAYAH & BANK 60 SOAL LENGKAP (SESUAI KISI-KISI KELAS 2)
+    // =========================================================================
+    const STAGES = [
+      {
+        id: 1,
+        name: "Gerbang Bintang Emas",
+        subtitle: "Lambang & Bunyi Pancasila",
+        icon: "⭐",
+        color: "from-yellow-400 to-amber-500",
+        range: [0, 10]
+      },
+      {
+        id: 2,
+        name: "Taman Pohon Beringin",
+        subtitle: "Makna Simbol & Garuda Pancasila",
+        icon: "🌳",
+        color: "from-emerald-400 to-green-600",
+        range: [10, 20]
+      },
+      {
+        id: 3,
+        name: "Panggung Garuda Ceria",
+        subtitle: "Lirik & Pencipta Lagu Garuda Pancasila",
+        icon: "🎵",
+        color: "from-sky-400 to-blue-600",
+        range: [20, 30]
+      },
+      {
+        id: 4,
+        name: "Balai Tokoh Pahlawan",
+        subtitle: "5 Tokoh Perumus Pancasila",
+        icon: "🏛️",
+        color: "from-orange-400 to-red-500",
+        range: [30, 40]
+      },
+      {
+        id: 5,
+        name: "Desa Nanas Rukun",
+        subtitle: "Pengamalan Pancasila Sehari-hari",
+        icon: "🤝",
+        color: "from-teal-400 to-emerald-600",
+        range: [40, 50]
+      },
+      {
+        id: 6,
+        name: "Istana Mahkota PAI",
+        subtitle: "Materi Dasar PAI Kelas 2",
+        icon: "🕌",
+        color: "from-purple-400 to-indigo-600",
+        range: [50, 60]
+      }
+    ];
+
+    // 60 Soal Pilihan Ganda (A, B, C) dengan pembahasan ramah anak SD Kelas 2
+    const QUESTIONS = [
+      // --- WILAYAH 1 (1-10): Lambang & Bunyi Pancasila ---
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Dasar negara Indonesia adalah ....",
+        options: ["Pancasila", "UUD 1945", "Bhinneka Tunggal Ika"],
+        answer: 0,
+        exp: "Pancasila adalah dasar negara Republik Indonesia. Panca artinya lima, dan Sila artinya dasar."
+      },
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Lambang sila pertama Pancasila adalah ....",
+        options: ["Rantai emas", "Bintang bersudut lima", "Pohon beringin"],
+        answer: 1,
+        exp: "Sila ke-1 (Ketuhanan Yang Maha Esa) dilambangkan dengan Bintang emas bersudut lima."
+      },
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Bunyi sila kedua Pancasila adalah ....",
+        options: ["Persatuan Indonesia", "Ketuhanan Yang Maha Esa", "Kemanusiaan yang adil dan beradab"],
+        answer: 2,
+        exp: "Sila kedua berbunyi 'Kemanusiaan yang adil dan beradab' dengan lambang Rantai emas."
+      },
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Pohon beringin adalah lambang Pancasila sila ke-....",
+        options: ["Tiga", "Empat", "Lima"],
+        answer: 0,
+        exp: "Pohon beringin adalah lambang sila ke-3 yang berbunyi 'Persatuan Indonesia'."
+      },
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Lambang sila keempat Pancasila adalah ....",
+        options: ["Padi dan kapas", "Kepala banteng", "Bintang"],
+        answer: 1,
+        exp: "Sila ke-4 dilambangkan dengan Kepala Banteng karena banteng suka berkumpul seperti musyawarah."
+      },
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Bunyi sila kelima Pancasila adalah ....",
+        options: [
+          "Keadilan sosial bagi seluruh rakyat Indonesia",
+          "Persatuan Indonesia",
+          "Ketuhanan Yang Maha Esa"
+        ],
+        answer: 0,
+        exp: "Sila kelima berbunyi 'Keadilan sosial bagi seluruh rakyat Indonesia' dengan lambang Padi dan Kapas."
+      },
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Lambang padi dan kapas merupakan simbol sila ke-....",
+        options: ["3", "4", "5"],
+        answer: 2,
+        exp: "Padi melambangkan pangan (makanan) dan kapas melambangkan sandang (pakaian) pada sila ke-5."
+      },
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Rantai emas yang saling menyambung melambangkan sila ke-....",
+        options: ["1", "2", "3"],
+        answer: 1,
+        exp: "Rantai emas melambangkan sila ke-2, artinya sesama manusia harus saling menolong dan menyayangi."
+      },
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Kata 'Pancasila' berasal dari bahasa Sanskerta. 'Panca' artinya ....",
+        options: ["Tiga", "Empat", "Lima"],
+        answer: 2,
+        exp: "Panca berarti lima, sedangkan Sila berarti dasar atau aturan."
+      },
+      {
+        topic: "Lambang & Bunyi Pancasila",
+        q: "Simbol sila-sila Pancasila terdapat pada bagian ... burung Garuda.",
+        options: ["Sayap", "Perisai di dada", "Cakar"],
+        answer: 1,
+        exp: "Kelima lambang sila Pancasila terletak di dalam perisai yang dikalungkan di dada Garuda Pancasila."
+      },
+
+      // --- WILAYAH 2 (11-20): Makna Simbol & Burung Garuda ---
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Lambang negara Indonesia adalah ....",
+        options: ["Garuda Pancasila", "Bendera Merah Putih", "Lagu Indonesia Raya"],
+        answer: 0,
+        exp: "Lambang negara kita adalah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika."
+      },
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Pita putih yang dicengkeram kaki burung Garuda bertuliskan ....",
+        options: ["Merdeka atau Mati", "Bhinneka Tunggal Ika", "Indonesia Raya"],
+        answer: 1,
+        exp: "Pita yang dicengkeram Garuda bertuliskan semboyan 'Bhinneka Tunggal Ika'."
+      },
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Arti semboyan 'Bhinneka Tunggal Ika' adalah ....",
+        options: [
+          "Bersatu kita teguh",
+          "Berbeda-beda tetapi tetap satu jua",
+          "Maju terus pantang mundur"
+        ],
+        answer: 1,
+        exp: "Bhinneka Tunggal Ika artinya walaupun berbeda-beda suku dan agama, kita tetap satu bangsa Indonesia."
+      },
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Jumlah bulu pada masing-masing sayap burung Garuda ada ....",
+        options: ["17 helai", "8 helai", "45 helai"],
+        answer: 0,
+        exp: "17 helai bulu pada sayap melambangkan tanggal kemerdekaan Indonesia, yaitu tanggal 17."
+      },
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Jumlah bulu pada ekor burung Garuda ada ....",
+        options: ["17 helai", "8 helai", "19 helai"],
+        answer: 1,
+        exp: "8 helai bulu pada ekor melambangkan bulan kemerdekaan Indonesia ke-8, yaitu bulan Agustus."
+      },
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Jumlah bulu pada leher burung Garuda ada ....",
+        options: ["17 helai", "19 helai", "45 helai"],
+        answer: 2,
+        exp: "45 helai bulu di leher dan 19 helai di pangkal ekor melambangkan tahun kemerdekaan 1945."
+      },
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Kepala burung Garuda Pancasila menoleh ke arah ....",
+        options: ["Kanan", "Kiri", "Bawah"],
+        answer: 0,
+        exp: "Kepala Garuda menoleh ke sebelah kanan yang melambangkan kebaikan dan kebenaran."
+      },
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Banteng dipilih menjadi lambang sila ke-4 karena banteng suka ....",
+        options: ["Hidup menyendiri", "Berkumpul bersama", "Tidur siang"],
+        answer: 1,
+        exp: "Banteng adalah hewan sosial yang suka berkumpul, sama seperti orang Indonesia yang suka bermusyawarah."
+      },
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Padi dan kapas pada sila ke-5 melambangkan kebutuhan pokok manusia berupa ....",
+        options: ["Mainan dan buku", "Pangan dan sandang", "Rumah dan mobil"],
+        answer: 1,
+        exp: "Padi melambangkan pangan (makanan) dan kapas melambangkan sandang (pakaian)."
+      },
+      {
+        topic: "Makna Simbol & Garuda Pancasila",
+        q: "Warna kuning keemasan pada burung Garuda melambangkan ....",
+        options: ["Kesedihan", "Keagungan dan kejayaan", "Ketakutan"],
+        answer: 1,
+        exp: "Warna emas pada Garuda Pancasila melambangkan keagungan dan kejayaan bangsa Indonesia."
+      },
+
+      // --- WILAYAH 3 (21-30): Lirik & Pencipta Lagu Garuda Pancasila ---
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Lagu 'Garuda Pancasila' diciptakan oleh ....",
+        options: ["W.R. Supratman", "Sudharnoto", "Ibu Sud"],
+        answer: 1,
+        exp: "Lagu wajib nasional 'Garuda Pancasila' diciptakan oleh Bapak Sudharnoto."
+      },
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Lanjutkan lirik lagu berikut: 'Garuda Pancasila, akulah ....'",
+        options: ["Pahlawanmu", "Pendukungmu", "Sahabatmu"],
+        answer: 1,
+        exp: "Lirik pembukanya adalah: 'Garuda Pancasila, akulah pendukungmu'."
+      },
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Lanjutkan lirik lagu berikut: 'Patriot proklamasi, sedia berkorban ....'",
+        options: ["Untukmu", "Bagimu", "Denganmu"],
+        answer: 0,
+        exp: "Liriknya berbunyi: 'Patriot proklamasi, sedia berkorban untukmu'."
+      },
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Lanjutkan lirik berikut: 'Pancasila dasar negara, rakyat adil makmur ....'",
+        options: ["Bahagia", "Sentosa", "Merdeka"],
+        answer: 1,
+        exp: "Liriknya berbunyi: 'Pancasila dasar negara, rakyat adil makmur sentosa'."
+      },
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Lanjutkan lirik berikut: 'Pribadi bangsaku, ayo maju maju, ayo maju ....'",
+        options: ["Terus", "Maju", "Jaya"],
+        answer: 1,
+        exp: "Bagian akhir lagu berbunyi: 'Pribadi bangsaku, ayo maju maju, ayo maju maju, ayo maju maju!'."
+      },
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Saat menyanyikan lagu 'Garuda Pancasila', sikap kita harus ....",
+        options: ["Sambil bercanda", "Semangat dan khidmat", "Sambil tidur-tiduran"],
+        answer: 1,
+        exp: "Menyanyikan lagu wajib nasional harus dengan sikap tegap, semangat, dan penuh rasa cinta tanah air."
+      },
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Dalam lirik lagu Garuda Pancasila, kata 'Patriot' artinya ....",
+        options: ["Pecinta tanah air yang gagah berani", "Orang yang pemalas", "Orang yang suka marah"],
+        answer: 0,
+        exp: "Patriot berarti pembela atau pecinta tanah air yang rela berkorban demi bangsa."
+      },
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Kata yang hilang: 'Pancasila ... negara, rakyat adil makmur sentosa'.",
+        options: ["Lambang", "Dasar", "Semboyan"],
+        answer: 1,
+        exp: "Lirik yang benar adalah 'Pancasila dasar negara'."
+      },
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Irama lagu 'Garuda Pancasila' dinyanyikan dengan tempo yang ....",
+        options: ["Sangat sedih dan lambat", "Tegas dan bersemangat", "Mengantuk"],
+        answer: 1,
+        exp: "Lagu Garuda Pancasila dinyanyikan dengan tempo mars yang tegas dan penuh semangat."
+      },
+      {
+        topic: "Lagu Garuda Pancasila",
+        q: "Menyanyikan lagu Garuda Pancasila dapat menumbuhkan rasa ....",
+        options: ["Cinta tanah air", "Sombong", "Takut"],
+        answer: 0,
+        exp: "Lagu nasional membuat kita makin bangga dan cinta kepada negara Indonesia."
+      },
+
+      // --- WILAYAH 4 (31-40): Tokoh Perumus Pancasila ---
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Berikut ini yang merupakan tokoh perumus Pancasila adalah ....",
+        options: ["Ir. Soekarno", "R.A. Kartini", "Pangeran Diponegoro"],
+        answer: 0,
+        exp: "Ir. Soekarno adalah salah satu tokoh utama perumus Pancasila dan Presiden pertama RI."
+      },
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Tokoh yang pertama kali menyampaikan istilah nama 'Pancasila' pada tanggal 1 Juni 1945 adalah ....",
+        options: ["H. Agus Salim", "Ir. Soekarno", "A.A. Maramis"],
+        answer: 1,
+        exp: "Pada tanggal 1 Juni 1945, Ir. Soekarno berpidato dan mengusulkan nama 'Pancasila'."
+      },
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Hari Lahir Pancasila diperingati setiap tanggal ....",
+        options: ["1 Juni", "17 Agustus", "28 Oktober"],
+        answer: 0,
+        exp: "Setiap tanggal 1 Juni diperingati sebagai Hari Lahir Pancasila."
+      },
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Tokoh perumus Pancasila yang mengusulkan lima dasar negara pada tanggal 29 Mei 1945 adalah ....",
+        options: ["Moh. Yamin", "Ahmad Subarjo", "A.A. Maramis"],
+        answer: 0,
+        exp: "Prof. Mr. Mohammad Yamin menyampaikan usulan dasar negara pada hari pertama sidang BPUPKI (29 Mei 1945)."
+      },
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Siapakah tokoh perumus Pancasila yang berasal dari Sulawesi Utara dan tergabung dalam Panitia Sembilan?",
+        options: ["A.A. Maramis", "Moh. Yamin", "H. Agus Salim"],
+        answer: 0,
+        exp: "Alexander Andries (A.A.) Maramis adalah tokoh asal Sulawesi Utara yang ikut merumuskan Pancasila di Panitia Sembilan."
+      },
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Tokoh perumus Pancasila yang juga menjadi Menteri Luar Negeri pertama Indonesia adalah ....",
+        options: ["Ahmad Subarjo", "Moh. Yamin", "A.A. Maramis"],
+        answer: 0,
+        exp: "Mr. Ahmad Subarjo adalah anggota Panitia Sembilan sekaligus Menteri Luar Negeri pertama RI."
+      },
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Tokoh Panitia Sembilan yang dijuluki 'The Grand Old Man' dan menguasai banyak bahasa asing adalah ....",
+        options: ["H. Agus Salim", "Ir. Soekarno", "Moh. Yamin"],
+        answer: 0,
+        exp: "Haji Agus Salim adalah ulama dan diplomat ulung yang ikut merumuskan Pancasila dalam Panitia Sembilan."
+      },
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Kelompok kecil beranggotakan 9 tokoh yang merumuskan Piagam Jakarta disebut ....",
+        options: ["Panitia Sembilan", "Panitia Tujuh", "Panitia Lima"],
+        answer: 0,
+        exp: "Panitia Sembilan beranggotakan Ir. Soekarno, Moh. Hatta, Moh. Yamin, A.A. Maramis, Ahmad Subarjo, H. Agus Salim, Wahid Hasyim, Kahar Muzakir, dan Abikoesno."
+      },
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Para tokoh perumus Pancasila menyusun dasar negara dengan cara ....",
+        options: ["Bertengkar", "Bermusyawarah dengan rukun", "Memaksakan kehendak"],
+        answer: 1,
+        exp: "Para pahlawan mengutamakan musyawarah dan saling menghargai pendapat demi persatuan bangsa."
+      },
+      {
+        topic: "Tokoh Perumus Pancasila",
+        q: "Sikap teladan dari Ir. Soekarno, Moh. Yamin, A.A. Maramis, Ahmad Subarjo, dan H. Agus Salim yang patut kita tiru adalah ....",
+        options: ["Cinta tanah air dan rela berkorban", "Malas belajar", "Tidak mau bekerja sama"],
+        answer: 0,
+        exp: "Kita harus meneladani semangat cinta tanah air, kerja sama, dan menghargai perbedaan seperti para perumus Pancasila."
+      },
+
+      // --- WILAYAH 5 (41-50): Pengamalan Pancasila Sehari-hari ---
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Berdoa sebelum dan sesudah belajar adalah contoh pengamalan sila ke-....",
+        options: ["1", "3", "5"],
+        answer: 0,
+        exp: "Berdoa dan beribadah kepada Tuhan adalah pengamalan sila ke-1 (Ketuhanan Yang Maha Esa)."
+      },
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Menjenguk teman yang sedang sakit sesuai dengan sila ke-....",
+        options: ["1", "2", "4"],
+        answer: 1,
+        exp: "Menyayangi sesama dan menolong teman yang sakit adalah pengamalan sila ke-2."
+      },
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Bermain bersama teman tanpa membeda-bedakan suku dan agama mencerminkan sila ke-....",
+        options: ["3", "4", "5"],
+        answer: 0,
+        exp: "Menjaga kerukunan dan persatuan dengan semua teman adalah pengamalan sila ke-3 (Persatuan Indonesia)."
+      },
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Memilih ketua kelas dengan cara musyawarah atau pemungutan suara adalah pengamalan sila ke-....",
+        options: ["2", "4", "5"],
+        answer: 1,
+        exp: "Musyawarah untuk mengambil keputusan bersama merupakan pengamalan sila ke-4."
+      },
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Berbagi kue sama rata kepada adik dan kakak merupakan contoh sikap adil sesuai sila ke-....",
+        options: ["1", "3", "5"],
+        answer: 2,
+        exp: "Bersikap adil kepada sesama adalah pengamalan sila ke-5 (Keadilan sosial bagi seluruh rakyat Indonesia)."
+      },
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Jika ada teman yang sedang beribadah, sikap kita sebaiknya ....",
+        options: ["Mengganggunya", "Menghormati dan tidak berisik", "Mengejeknya"],
+        answer: 1,
+        exp: "Menghormati teman yang beribadah adalah bentuk toleransi sesuai sila pertama Pancasila."
+      },
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Piket membersihkan kelas bersama-sama membuat pekerjaan menjadi ....",
+        options: ["Lebih berat", "Cepat selesai dan ringan", "Berantakan"],
+        answer: 1,
+        exp: "Gotong royong dan kerja sama sesuai sila ke-3 membuat pekerjaan berat menjadi terasa ringan."
+      },
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Saat teman menyampaikan pendapat dalam diskusi kelas, kita harus ....",
+        options: ["Memotong pembicaraannya", "Mendengarkan dengan sopan", "Menertawakannya"],
+        answer: 1,
+        exp: "Menghargai pendapat orang lain saat bermusyawarah adalah pengamalan sila ke-4."
+      },
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Tidak boros uang saku dan rajin menabung adalah pengamalan sila ke-....",
+        options: ["2", "4", "5"],
+        answer: 2,
+        exp: "Hidup hemat dan suka menabung merupakan salah satu nilai pengamalan sila ke-5."
+      },
+      {
+        topic: "Pengamalan Pancasila",
+        q: "Mencintai produk buatan dalam negeri Indonesia adalah contoh pengamalan sila ke-....",
+        options: ["1", "3", "4"],
+        answer: 1,
+        exp: "Bangga memakai barang buatan Indonesia menunjukkan rasa cinta tanah air sesuai sila ke-3."
+      },
+
+      // --- WILAYAH 6 (51-60): Materi Dasar PAI Kelas 2 ---
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Rukun Iman berjumlah ....",
+        options: ["5 perkara", "6 perkara", "4 perkara"],
+        answer: 1,
+        exp: "Rukun Iman ada 6, dimulai dari Iman kepada Allah SWT hingga Iman kepada Qada dan Qadar."
+      },
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Rukun Islam yang pertama adalah ....",
+        options: ["Mendirikan salat", "Mengucapkan dua kalimat syahadat", "Berpuasa di bulan Ramadan"],
+        answer: 1,
+        exp: "Rukun Islam ada 5, dan yang pertama adalah mengucapkan dua kalimat syahadat."
+      },
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Sebelum membaca Al-Qur'an dan memulai kebaikan, kita dianjurkan membaca ....",
+        options: ["Hamdalah", "Basmalah", "Istighfar"],
+        answer: 1,
+        exp: "Basmalah ('Bismillahirrahmanirrahim') dibaca sebelum memulai setiap perbuatan baik."
+      },
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Surah An-Nas terdiri dari ... ayat.",
+        options: ["5 ayat", "6 ayat", "7 ayat"],
+        answer: 1,
+        exp: "Surah An-Nas adalah surah terakhir dalam Al-Qur'an yang berjumlah 6 ayat."
+      },
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Nabi Muhammad SAW memiliki sifat jujur sehingga diberi gelar ....",
+        options: ["Al-Amin", "Al-Faruq", "As-Siddiq"],
+        answer: 0,
+        exp: "Al-Amin artinya orang yang dapat dipercaya karena Nabi Muhammad SAW selalu berkata jujur."
+      },
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Allah SWT Maha Pengasih dan Maha Penyayang. Maha Pengasih disebut juga ....",
+        options: ["Ar-Rahman", "Al-Malik", "Al-Quddus"],
+        answer: 0,
+        exp: "Ar-Rahman artinya Allah Maha Pengasih kepada seluruh makhluk-Nya."
+      },
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Salat wajib sehari semalam berjumlah ... waktu.",
+        options: ["3 waktu", "5 waktu", "7 waktu"],
+        answer: 1,
+        exp: "Salat fardu ada 5 waktu: Subuh, Zuhur, Asar, Magrib, dan Isya."
+      },
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Jika berbuat salah kepada teman, kita harus segera ....",
+        options: ["Bersembunyi", "Meminta maaf", "Menyalahkan teman"],
+        answer: 1,
+        exp: "Anak saleh berani mengakui kesalahan dan segera meminta maaf dengan tulus."
+      },
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Huruf hijaiyah yang pertama adalah ....",
+        options: ["Ba", "Alif", "Ta"],
+        answer: 1,
+        exp: "Huruf hijaiyah dimulai dari huruf Alif (ا), Ba (ب), Ta (ت), dan seterusnya."
+      },
+      {
+        topic: "Materi Dasar PAI Kelas 2",
+        q: "Ketika mendapatkan nikmat atau rezeki dari Allah SWT, kita mengucapkan ....",
+        options: ["Alhamdulillah", "Subhanallah", "Innalillahi"],
+        answer: 0,
+        exp: "Alhamdulillah (segala puji bagi Allah) diucapkan sebagai rasa syukur atas nikmat Allah."
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & VARIABEL GAME
+    // =========================================================================
+    let playerName = "Kesatria Nanas";
+    let coins = 0;
+    let completedQuestions = new Set(); // Menyimpan index soal yang pernah dijawab benar
+    let activeQuestions = []; // Array soal yang sedang dimainkan
+    let currentIdx = 0;
+    let currentCorrect = 0;
+    let currentWrong = 0;
+    let currentStageIndex = -1; // -1 artinya mode 60 soal penuh, 0..5 artinya wilayah tertentu
+    let userAnswersLog = []; // Log jawaban untuk halaman review
+    let answeredCurrent = false;
+
+    // =========================================================================
+    // 4. INISIALISASI HALAMAN UTAMA & PETA WILAYAH
+    // =========================================================================
+    function renderHomeStages() {
+      const grid = document.getElementById('stages-grid');
+      grid.innerHTML = '';
+
+      STAGES.forEach((stage, idx) => {
+        // Hitung berapa soal di stage ini yang sudah dijawab benar
+        let doneInStage = 0;
+        for (let i = stage.range[0]; i < stage.range[1]; i++) {
+          if (completedQuestions.has(i)) doneInStage++;
+        }
+        const isComplete = doneInStage === 10;
+
+        const card = document.createElement('button');
+        card.onclick = () => startStage(idx);
+        card.className = `btn-3d text-left p-4 rounded-2xl border-3 transition cursor-pointer flex flex-col justify-between ${
+          isComplete
+            ? 'bg-green-50 border-green-500'
+            : 'bg-amber-50 hover:bg-yellow-50 border-amber-400'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${stage.color} text-white text-2xl flex items-center justify-center shadow border-2 border-white">
+              ${stage.icon}
+            </div>
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${
+              isComplete
+                ? 'bg-green-200 text-green-900'
+                : 'bg-amber-200 text-amber-900'
+            }">
+              ${isComplete ? '✅ Tuntas 10/10' : `Soal ${stage.range[0] + 1}-${stage.range[1]}`}
+            </span>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-base sm:text-lg text-slate-800 leading-tight">
+              Wilayah ${stage.id}: ${stage.name}
+            </h4>
+            <p class="text-xs font-bold text-slate-600 mt-0.5">${stage.subtitle}</p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-amber-200 flex items-center justify-between text-xs font-extrabold text-amber-800">
+            <span>⭐ Progres: ${doneInStage}/10</span>
+            <span class="text-green-700">Mainkan ➡️</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('total-progress-pill').textContent =
+        `⭐ Selesai: ${completedQuestions.size} / 60 Soal`;
+    }
+
+    function syncPlayerName() {
+      const inputVal = document.getElementById('input-player-name').value.trim();
+      if (inputVal.length > 0) {
+        playerName = inputVal;
+      } else if (!playerName) {
+        playerName = "Kesatria Nanas";
+      }
+      document.getElementById('header-player-name').textContent = playerName;
+      document.getElementById('header-player-badge').classList.remove('hidden');
+      document.getElementById('header-player-badge').classList.add('flex');
+      document.getElementById('header-coin-badge').classList.remove('hidden');
+      document.getElementById('header-coin-badge').classList.add('flex');
+    }
+
+    // =========================================================================
+    // 5. MEMULAI KUIS (PER WILAYAH ATAU 60 SOAL PENUH)
+    // =========================================================================
+    function startStage(stageIdx) {
+      playSoundClick();
+      syncPlayerName();
+      currentStageIndex = stageIdx;
+      const stage = STAGES[stageIdx];
+
+      activeQuestions = QUESTIONS.slice(stage.range[0], stage.range[1]).map((q, idx) => ({
+        ...q,
+        globalIndex: stage.range[0] + idx
+      }));
+
+      setupQuizScreen(
+        `Wilayah ${stage.id}: ${stage.name}`,
+        stage.icon
+      );
+    }
+
+    function startFullAdventure() {
+      playSoundClick();
+      syncPlayerName();
+      currentStageIndex = -1;
+
+      activeQuestions = QUESTIONS.map((q, idx) => ({
+        ...q,
+        globalIndex: idx
+      }));
+
+      setupQuizScreen(
+        "Petualangan Penuh Kerajaan Nanas (60 Soal)",
+        "👑"
+      );
+    }
+
+    function setupQuizScreen(stageTitle, stageIcon) {
+      currentIdx = 0;
+      currentCorrect = 0;
+      currentWrong = 0;
+      userAnswersLog = [];
+
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.remove('hidden');
+      document.getElementById('btn-home').classList.remove('hidden');
+
+      document.getElementById('quiz-stage-title').textContent = stageTitle;
+      document.getElementById('quiz-stage-icon').textContent = stageIcon;
+      document.getElementById('quiz-total').textContent = activeQuestions.length;
+
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // 6. MENAMPILKAN SOAL & MEMERIKSA JAWABAN
+    // =========================================================================
+    function renderQuestion() {
+      answeredCurrent = false;
+      const qData = activeQuestions[currentIdx];
+
+      document.getElementById('quiz-number').textContent = currentIdx + 1;
+      document.getElementById('question-num-circle').textContent = currentIdx + 1;
+      document.getElementById('quiz-topic-badge').textContent = qData.topic;
+      document.getElementById('quiz-correct-count').textContent = currentCorrect;
+      document.getElementById('question-text').textContent = qData.q;
+
+      // Update Progress Bar
+      const pct = Math.round(((currentIdx + 1) / activeQuestions.length) * 100);
+      document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+      // Sembunyikan feedback
+      const fbBox = document.getElementById('feedback-box');
+      fbBox.classList.add('hidden');
+      document.getElementById('question-box').classList.remove('animate-shake');
+
+      // Render Pilihan A, B, C
+      const optContainer = document.getElementById('options-container');
+      optContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C'];
+
+      qData.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.id = `opt-btn-${optIdx}`;
+        btn.onclick = () => selectAnswer(optIdx);
+        btn.className = "option-card w-full text-left bg-white rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 cursor-pointer";
+        btn.innerHTML = `
+          <span id="opt-badge-${optIdx}" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-200 border-2 border-amber-500 text-amber-950 font-display font-bold text-lg sm:text-xl flex items-center justify-center flex-shrink-0">
+            ${letters[optIdx]}
+          </span>
+          <span class="font-extrabold text-base sm:text-lg text-slate-800 leading-snug flex-1">
+            ${optText}
+          </span>
+        `;
+        optContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const qData = activeQuestions[currentIdx];
+      const isCorrect = selectedIdx === qData.answer;
+      const letters = ['A', 'B', 'C'];
+
+      // Nonaktifkan semua tombol opsi & beri warna hasil
+      qData.options.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        const badge = document.getElementById(`opt-badge-${idx}`);
+        btn.disabled = true;
+
+        if (idx === qData.answer) {
+          btn.style.backgroundColor = '#DCFCE7';
+          btn.style.borderColor = '#16A34A';
+          btn.style.boxShadow = '0 5px 0 #15803D';
+          badge.className = "w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-green-600 border-2 border-green-800 text-white font-display font-bold text-lg sm:text-xl flex items-center justify-center flex-shrink-0";
+          badge.textContent = "✓";
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.style.backgroundColor = '#FFE4E6';
+          btn.style.borderColor = '#E11D48';
+          btn.style.boxShadow = '0 5px 0 #BE123C';
+          badge.className = "w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-rose-600 border-2 border-rose-800 text-white font-display font-bold text-lg sm:text-xl flex items-center justify-center flex-shrink-0";
+          badge.textContent = "✕";
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      // Catat log jawaban
+      userAnswersLog.push({
+        qNum: currentIdx + 1,
+        question: qData.q,
+        userChoice: `${letters[selectedIdx]}. ${qData.options[selectedIdx]}`,
+        correctChoice: `${letters[qData.answer]}. ${qData.options[qData.answer]}`,
+        isCorrect: isCorrect,
+        explanation: qData.exp
+      });
+
+      // Tampilkan Kotak Feedback
+      const fbBox = document.getElementById('feedback-box');
+      const fbEmoji = document.getElementById('feedback-emoji');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbExp = document.getElementById('feedback-explanation');
+
+      fbBox.classList.remove('hidden', 'bg-green-100', 'border-green-500', 'text-green-900', 'bg-amber-100', 'border-amber-500', 'text-amber-950');
+
+      if (isCorrect) {
+        playSoundCorrect();
+        currentCorrect++;
+        coins += 10;
+        completedQuestions.add(qData.globalIndex);
+        document.getElementById('header-coins').textContent = coins;
+        document.getElementById('quiz-correct-count').textContent = currentCorrect;
+
+        fbBox.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+        fbEmoji.textContent = "🌟";
+        fbTitle.textContent = "Hebat! Jawabanmu Benar (+10 Koin Nanas)";
+      } else {
+        playSoundWrong();
+        currentWrong++;
+        document.getElementById('question-box').classList.add('animate-shake');
+
+        fbBox.classList.add('bg-amber-100', 'border-amber-500', 'text-amber-950');
+        fbEmoji.textContent = "💡";
+        fbTitle.textContent = `Hampir Tepat! Jawaban benar adalah ${letters[qData.answer]}`;
+      }
+
+      fbExp.textContent = qData.exp;
+
+      // Ubah teks tombol lanjut jika ini soal terakhir
+      const isLast = currentIdx === activeQuestions.length - 1;
+      document.getElementById('btn-next-text').textContent = isLast
+        ? "Lihat Sertifikat Nilai"
+        : "Soal Berikutnya";
+
+      // Scroll lembut ke kotak pembahasan pada layar HP
+      setTimeout(() => {
+        fbBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+
+    function nextQuestion() {
+      playSoundClick();
+      if (currentIdx < activeQuestions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showResultScreen();
+      }
+    }
+
+    // =========================================================================
+    // 7. LAYAR HASIL, SERTIFIKAT & REVIEW JAWABAN
+    // =========================================================================
+    function showResultScreen() {
+      playSoundWin();
+      launchConfetti();
+
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+      document.getElementById('review-section').classList.add('hidden');
+
+      const total = activeQuestions.length;
+      const score = Math.round((currentCorrect / total) * 100);
+
+      document.getElementById('cert-player-name').textContent = playerName;
+      document.getElementById('cert-stage-name').textContent =
+        currentStageIndex === -1
+          ? "Wilayah: Semua Kerajaan Nanas (60 Soal)"
+          : `Wilayah ${STAGES[currentStageIndex].id}: ${STAGES[currentStageIndex].name} (10 Soal)`;
+
+      document.getElementById('result-score').textContent = score;
+      document.getElementById('result-correct').textContent = currentCorrect;
+      document.getElementById('result-wrong').textContent = currentWrong;
+
+      // Bintang & Pesan Apresiasi
+      const starsEl = document.getElementById('result-stars');
+      const titleEl = document.getElementById('result-title');
+      const subEl = document.getElementById('result-subtitle');
+
+      if (score >= 85) {
+        starsEl.innerHTML = '<span>⭐</span><span>⭐</span><span>⭐</span>';
+        titleEl.textContent = `Luar Biasa, ${playerName}!`;
+        subEl.textContent = "Raja Nanas sangat bangga! Kamu menguasai materi PAS dengan gemilang!";
+      } else if (score >= 65) {
+        starsEl.innerHTML = '<span>⭐</span><span>⭐</span><span class="opacity-30">⭐</span>';
+        titleEl.textContent = `Bagus Sekali, ${playerName}!`;
+        subEl.textContent = "Usahamu hebat! Ayo berlatih sedikit lagi agar meraih 3 bintang penuh!";
+      } else {
+        starsEl.innerHTML = '<span>⭐</span><span class="opacity-30">⭐</span><span class="opacity-30">⭐</span>';
+        titleEl.textContent = `Tetap Semangat, ${playerName}!`;
+        subEl.textContent = "Jangan menyerah ya! Baca pembahasan di bawah dan coba lagi petualangannya!";
+      }
+
+      // Tombol Wilayah Berikutnya (muncul jika main mode per wilayah & belum wilayah 6)
+      const btnNextStage = document.getElementById('btn-next-stage');
+      if (currentStageIndex >= 0 && currentStageIndex < STAGES.length - 1) {
+        btnNextStage.classList.remove('hidden');
+      } else {
+        btnNextStage.classList.add('hidden');
+      }
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      userAnswersLog.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = `p-3.5 rounded-2xl border-2 ${
+          item.isCorrect
+            ? 'bg-green-50 border-green-400'
+            : 'bg-rose-50 border-rose-300'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-extrabold text-sm sm:text-base text-slate-800">
+              ${item.qNum}. ${item.question}
+            </p>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-full flex-shrink-0 ${
+              item.isCorrect ? 'bg-green-200 text-green-900' : 'bg-rose-200 text-rose-900'
+            }">
+              ${item.isCorrect ? 'Benar' : 'Perlu Belajar'}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm font-bold mt-1.5 ${
+            item.isCorrect ? 'text-green-800' : 'text-rose-700'
+          }">
+            Jawabanmu: ${item.userChoice}
+          </p>
+          ${!item.isCorrect ? `
+            <p class="text-xs sm:text-sm font-extrabold text-green-800 mt-0.5">
+              Jawaban Benar: ${item.correctChoice}
+            </p>
+          ` : ''}
+          <p class="text-xs text-slate-600 font-bold mt-1 bg-white/80 p-2 rounded-xl">
+            💡 ${item.explanation}
+          </p>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function toggleReviewAnswers() {
+      playSoundClick();
+      const sec = document.getElementById('review-section');
+      sec.classList.toggle('hidden');
+      if (!sec.classList.contains('hidden')) {
+        sec.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function retryCurrentMode() {
+      playSoundClick();
+      if (currentStageIndex === -1) {
+        startFullAdventure();
+      } else {
+        startStage(currentStageIndex);
+      }
+    }
+
+    function playNextStage() {
+      playSoundClick();
+      if (currentStageIndex >= 0 && currentStageIndex < STAGES.length - 1) {
+        startStage(currentStageIndex + 1);
+      }
+    }
+
+    // =========================================================================
+    // 8. NAVIGASI PETA & CONFETTI PERAYAAN
+    // =========================================================================
+    function confirmGoHome() {
+      playSoundClick();
+      const isQuizActive = !document.getElementById('screen-quiz').classList.contains('hidden');
+      if (isQuizActive) {
+        document.getElementById('modal-confirm').classList.remove('hidden');
+      } else {
+        goHome();
+      }
+    }
+
+    function closeConfirmModal() {
+      playSoundClick();
+      document.getElementById('modal-confirm').classList.add('hidden');
+    }
+
+    function goHome() {
+      playSoundClick();
+      document.getElementById('modal-confirm').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-home').classList.remove('hidden');
+      document.getElementById('btn-home').classList.add('hidden');
+      renderHomeStages();
+    }
+
+    function launchConfetti() {
+      const container = document.getElementById('confetti-container');
+      container.innerHTML = '';
+      const emojis = ['🍍', '⭐', '🎉', '👑', '✨', '🇮🇩'];
+
+      for (let i = 0; i < 28; i++) {
+        const piece = document.createElement('div');
+        piece.textContent = emojis[i % emojis.length];
+        piece.style.position = 'absolute';
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.top = '-40px';
+        piece.style.fontSize = (18 + Math.random() * 16) + 'px';
+        piece.style.animation = `confettiFall ${2.2 + Math.random() * 2}s linear forwards`;
+        piece.style.animationDelay = (Math.random() * 0.8) + 's';
+        container.appendChild(piece);
+      }
+
+      setTimeout(() => {
+        container.innerHTML = '';
+      }, 4500);
+    }
+
+    // Jalankan saat halaman selesai dimuat
+    window.onload = function () {
+      renderHomeStages();
+    };
+  </script>
+</body>
+</html>
